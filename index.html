@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound Pad Test</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="left" id="visual">
+      <img src="images/don.PNG" class="visual-image" alt="" />
+    </div>
+
+    <div class="right">
+      <button onclick="playSound(0)">1</button>
+      <button onclick="playSound(1)">2</button>
+      <button onclick="playSound(2)">3</button>
+
+      <button onclick="playSound(3)">4</button>
+      <button onclick="playSound(4)">5</button>
+      <button onclick="playSound(5)">6</button>
+
+      <button onclick="playSound(6)">7</button>
+      <button onclick="playSound(7)">8</button>
+      <button onclick="playSound(8)">9</button>
+    </div>
+  </div>
+
+  <!-- 最初から読み込む音 -->
+  <audio id="sound0" preload="auto" src="sounds/don.m4a"></audio>
+  <audio id="sound1" preload="auto" src="sounds/pan.m4a"></audio>
+  <audio id="sound2" preload="auto" src="sounds/chi.m4a"></audio>
+  <audio id="sound3" preload="auto" src="sounds/ka.m4a"></audio>
+  <audio id="sound4" preload="auto" src="sounds/ku.m4a"></audio>
+  <audio id="sound5" preload="auto" src="sounds/myao-n.m4a"></audio>
+  <audio id="sound6" preload="auto" src="sounds/rappa.m4a"></audio>
+  <audio id="sound7" preload="auto" src="sounds/sha-n.m4a"></audio>
+  <audio id="sound8" preload="auto" src="sounds/chu.m4a"></audio>
+
+  <script>
+    const visuals = [
+    "images/don.PNG",
+    "images/pan.PNG",
+    "images/chi.PNG",
+    "images/ka.PNG",
+    "images/ku.PNG",
+    "images/myao-n.PNG",
+    "images/rappa.PNG",
+    "images/sha-n.PNG",
+    "images/chu.PNG"
+    ];
+    
+    const sounds = [
+    "sounds/don.m4a",
+    "sounds/pan.m4a",
+    "sounds/chi.m4a",
+    "sounds/ka.m4a",
+    "sounds/ku.m4a",
+    "sounds/myao-n.m4a",
+    "sounds/rappa.m4a",
+    "sounds/sha-n.m4a",
+    "sounds/chu.m4a"
+    ];
+    
+    function playSound(i){
+    
+    const audio = new Audio(sounds[i]);
+    
+    audio.addEventListener("error", () => {
+      alert("音ファイル読み込み失敗: " + sounds[i]);
+    });
+    
+    audio.play();
+    
+    document.getElementById("visual").innerHTML =
+    `<img src="${visuals[i]}" class="visual-image">`;
+    
+    }
+    </script>
